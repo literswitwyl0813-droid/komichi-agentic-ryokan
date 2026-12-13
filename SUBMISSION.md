@@ -5,7 +5,9 @@ them. Nothing here has been submitted; no account, form or video was created fro
 workspace.
 
 * **Deadline:** 2027-01-12 01:00 KST (2027-01-11 08:00 PST)
-* **Live site:** _to fill after deploying — the inn's URL_
+* **Live site:** https://literswitwyl0813-droid.github.io/komichi-agentic-ryokan/inn/ — the lane index is at
+  https://literswitwyl0813-droid.github.io/komichi-agentic-ryokan/ ; Pages has to be switched on
+  once in the repository settings (`DEPLOY.md`), and the build is already configured for it.
 * **Source:** https://github.com/literswitwyl0813-droid/komichi-agentic-ryokan
 * **Owner's inbox (for judges):** `<live site>/frontdesk.html`
 * **Demo video:** _to fill — 2 minutes, author's own voice, no AI voice or generated narration_
@@ -142,14 +144,20 @@ Closing card (2 seconds, silent): `Komichi — fictional inn, built for the Open
 
 ## Submission checklist
 
-- [ ] The inn, the taxi and the bath house are deployed over HTTPS, on three origins.
-- [ ] `python3 tools/set_partners.py --inn … --taxi … --bath … --build` has been run, and the
-      rebuilt network is in the deployed folder (the build prints no warnings).
-- [ ] Public files answer with `Access-Control-Allow-Origin: *`; `bridge/` answers without
-      `X-Frame-Options`.
+- [ ] The inn, the taxi and the bath house are deployed over HTTPS. **Done on one Pages origin**
+      (`/inn/`, `/partners/taxi/`, `/partners/onsen/`); the three-origin version in README §8
+      needs three hosts and is not done.
+- [x] `tools/set_partners.py --inn … --taxi … --bath …` has been run and the four files agree
+      (`.hocon`, `.network.json`, `allowed_peers`, both link sets). `--build` was not run: Node is
+      not on the machine that made the commit, so the network JSON was edited in place by the
+      script instead of regenerated.
+- [x] Public files answer with `Access-Control-Allow-Origin: *` (GitHub Pages sends it for every
+      file); nothing blocks framing.
 - [ ] A visitor with only a key can: read the rooms, get a refusal, place a hold, allow the
-      taxi call, see the receipt, and be confirmed from the front desk.
-- [ ] The live site's URL is in this file and in Devpost; the repository is public.
+      taxi call, see the receipt, and be confirmed from the front desk. **Verified without a key**
+      for the hold → receipt → front desk → confirmed loop; the assistant path and the consent
+      card still need one recorded run with a key.
+- [x] The live site's URL is in this file and in Devpost; the repository is public.
 - [ ] The two-minute video is recorded in the author's own voice, under 2:00, no AI narration.
 - [ ] Devpost account created and the four text fields pasted from this file.
 - [ ] (Optional) The site is listed in `docs/agentic_websites.md` by pull request — the

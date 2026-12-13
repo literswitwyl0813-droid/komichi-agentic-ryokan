@@ -1,13 +1,18 @@
 # Screenshots
 
-Six shots, taken from the running site (`python3 tools/serve.py --lane`), at 1280×900 or
-larger, from the browser's own screenshot or from the OS:
+Taken from the deployed build (the GitHub Pages layout in `DEPLOY.md`: the inn under `/inn/`,
+the two neighbours under `/partners/`), at 1920×1080 in a desktop browser.
 
-1. `01-guest-page.png` — the home page, with the fiction note and the six rooms visible.
-2. `02-guest-receipt.png` — a hold placed by hand, with its receipt.
-3. `03-confirm-dialog.png` — the confirmation card for a hold, before it is placed.
-4. `04-consent-card.png` — the consent card naming the lane taxi.
-5. `05-front-desk.png` — the owner's inbox, with a late arrival flagged.
-6. `06-owner-answer.png` — the guest page after the owner confirms.
+| File | What it shows | State |
+| --- | --- | --- |
+| `01-guest-page.png` | The guest home page: the fiction note, the hero and the six rooms. | ✅ |
+| `02-guest-receipt.png` | A hold placed by hand (Sakura, one night), its receipt and the "waiting for the owner" line. | ✅ |
+| `03-confirm-dialog.png` | The confirmation card for a hold, before it is placed. | ⬜ needs a model key — the card appears on the assistant path |
+| `04-consent-card.png` | The consent card naming the lane taxi. | ⬜ needs a model key — the card appears on the assistant path |
+| `05-front-desk.png` | The owner's inbox with the hold waiting: guest, stay, meals, arrival, price, expiry, and the Confirm / Decline buttons. | ✅ |
+| `06-owner-answer.png` | The guest page after the owner confirmed: `CONFIRMED BY THE OWNER` in the receipt. | ✅ |
+| `07-front-desk-answered.png` | The same desk a moment later: `0 waiting · 1 confirmed`, the stay listed under "Already answered". | ✅ |
 
+The two missing shots need the assistant to run, which needs the visitor's own provider key
+(⚙ AI model settings → Otari / OpenRouter / a pasted key). Everything else works with no key.
 `SUBMISSION.md` says what has to be visible in each one; Devpost asks for at least one.
