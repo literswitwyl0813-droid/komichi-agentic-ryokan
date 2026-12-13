@@ -41,11 +41,13 @@
     },
 
     # The name the consent card shows for each partner network, keyed by the exact URL in
-    # the calling agent's "tools". The lane taxi runs on localhost, the bath house on the
-    # IPv6 loopback, so the two sites never share this browser's saved key cookie.
+    # the calling agent's "tools". Deployed, all three sites sit on one GitHub Pages
+    # origin (the inn under /inn/, the two neighbours under /partners/), so this build
+    # does not exercise the cross-origin boundary; on a real three-host deployment
+    # (README §8) these become three different https origins.
     "link_labels": {
-        "http://localhost:8081/komichi_taxi": "Komichi Lane Taxi",
-        "http://[::1]:8082/komichi_onsen": "Komichi Lane Bath House"
+        "https://literswitwyl0813-droid.github.io/komichi-agentic-ryokan/partners/taxi/komichi_taxi": "Komichi Lane Taxi",
+        "https://literswitwyl0813-droid.github.io/komichi-agentic-ryokan/partners/onsen/komichi_onsen": "Komichi Lane Bath House"
     },
 
     "commondefs": {
@@ -133,8 +135,8 @@ How to work:
                 "website_cancel_hold",
                 "website_record_partner_answer",
                 "okami",
-                "http://localhost:8081/komichi_taxi",
-                "http://[::1]:8082/komichi_onsen"
+                "https://literswitwyl0813-droid.github.io/komichi-agentic-ryokan/partners/taxi/komichi_taxi",
+                "https://literswitwyl0813-droid.github.io/komichi-agentic-ryokan/partners/onsen/komichi_onsen"
             ]
         },
         {

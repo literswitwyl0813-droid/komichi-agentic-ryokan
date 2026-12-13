@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Komichi — a lane of three agentic websites</title>
+  <meta name="description" content="Komichi is three agentic websites on one lane: a fictional six-room inn, the lane taxi and the lane bath house, each publishing an agent network that the others can call. Built for the Open Agentic Web Challenge.">
+  <link rel="icon" href="inn/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink: #1b2030;
+      --ink-soft: #3c4356;
+      --paper: #f6f1e6;
+      --paper-deep: #ece4d3;
+      --card: #fffdf8;
+      --line: #d9cfba;
+      --indigo: #243044;
+      --vermilion: #a63c2c;
+      --gold: #a98b4f;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 20px 56px;
+      background:
+        radial-gradient(1200px 600px at 85% -10%, rgba(169, 139, 79, 0.18), transparent 60%),
+        linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 940px; margin: 0 auto; }
+    .crest {
+      margin: 0 0 6px;
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(28px, 5vw, 40px); line-height: 1.15; }
+    .lede { margin: 0 0 10px; color: var(--ink-soft); max-width: 62ch; }
+    .fiction-note {
+      margin: 18px 0 28px;
+      padding: 12px 16px;
+      border-left: 3px solid var(--vermilion);
+      background: rgba(166, 60, 44, 0.06);
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+    .lane {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .site {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 20px 20px 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(27, 32, 48, 0.06), 0 12px 30px -18px rgba(27, 32, 48, 0.35);
+    }
+    .site h2 { margin: 0; font-size: 21px; }
+    .site .jp { margin: 0; font-family: var(--sans); font-size: 12px; letter-spacing: 0.16em; color: var(--gold); text-transform: uppercase; }
+    .site p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+    .site .go {
+      margin-top: auto;
+      padding-top: 6px;
+      font-family: var(--sans);
+      font-size: 14px;
+    }
+    a { color: var(--vermilion); }
+    .site .go a { font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(166, 60, 44, 0.4); }
+    .site .go a:hover { border-bottom-color: var(--vermilion); }
+    h2.section {
+      margin: 40px 0 12px;
+      font-size: 15px;
+      font-family: var(--sans);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .spec { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .spec li { font-size: 15px; color: var(--ink-soft); }
+    .spec code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: rgba(36, 48, 68, 0.06);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    footer { margin-top: 44px; font-size: 14px; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="crest">Comichi · the lane</p>
+    <h1>Three agentic websites on one lane</h1>
+    <p class="lede">
+      Komichi is a fictional six-room inn in Takayama. It cannot join a booking platform, so its
+      website publishes an agent network instead: any visitor's assistant can read real
+      availability and prices, learn the house rules, and place a 24-hour hold. The two businesses
+      next door publish their own networks, and the inn can call them.
+    </p>
+
+    <p class="fiction-note" role="note">
+      Everything here is fiction, built for the Open Agentic Web Challenge. It takes no money and
+      makes no real booking; every hold is a demo that expires in 24 hours.
+    </p>
+
+    <div class="lane">
+      <section class="site">
+        <p class="jp">Komichi Ryokan</p>
+        <h2>The inn</h2>
+        <p>
+          Six rooms, a weekend surcharge, a bath house rule, dinner that needs two days' notice —
+          and an assistant that answers only from the inn's own tools. Placing a hold passes a
+          confirmation card; the owner confirms every stay at her desk.
+        </p>
+        <p class="go"><a href="inn/">Enter the inn →</a></p>
+      </section>
+
+      <section class="site">
+        <p class="jp">Owner's desk</p>
+        <h2>The front desk</h2>
+        <p>
+          Every hold that needs a human, with a late arrival flagged and the guest's notes
+          attached. Confirm is a button held by the owner — it is not an agent tool.
+        </p>
+        <p class="go"><a href="inn/frontdesk.html">Open the front desk →</a></p>
+      </section>
+
+      <section class="site">
+        <p class="jp">Komichi Lane Taxi</p>
+        <h2>The taxi next door</h2>
+        <p>
+          A second agentic site with its own network and its own rules. When a guest needs a car
+          at 21:40, the inn's agent asks this one — after a consent card the guest approves.
+        </p>
+        <p class="go"><a href="partners/taxi/">Visit the lane taxi →</a></p>
+      </section>
+
+      <section class="site">
+        <p class="jp">Komichi Lane Bath House</p>
+        <h2>The bath house</h2>
+        <p>
+          The third site on the lane. The tattoo rule lives here, so the agent that talks to
+          guests cannot decide it on its own.
+        </p>
+        <p class="go"><a href="partners/onsen/">Visit the bath house →</a></p>
+      </section>
+    </div>
+
+    <h2 class="section">What an agent reads</h2>
+    <ul class="spec">
+      <li>The inn's network: <a href="inn/agent-manifest.json"><code>inn/agent-manifest.json</code></a> · <a href="inn/komichi_ryokan.network.json"><code>inn/komichi_ryokan.network.json</code></a> · <a href="inn/agent-mcp.json"><code>inn/agent-mcp.json</code></a></li>
+      <li>Discovery on the lane: <a href="partners/taxi/.well-known/nsdeploy.json"><code>partners/taxi/.well-known/nsdeploy.json</code></a> · <a href="partners/onsen/.well-known/nsdeploy.json"><code>partners/onsen/.well-known/nsdeploy.json</code></a></li>
+      <li>The browser runtime is copied unchanged from <a href="https://github.com/cognizant-ai-labs/agentic-web">cognizant-ai-labs/agentic-web</a> (Apache-2.0); everything else is MIT.</li>
+    </ul>
+
+    <footer>
+      Source: <a href="https://github.com/literswitwyl0813-droid/komichi-agentic-ryokan">github.com/literswitwyl0813-droid/komichi-agentic-ryokan</a> ·
+      the inn's own README and submission text are in that repository.
+    </footer>
+  </div>
+</body>
+</html>

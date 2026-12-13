@@ -18,8 +18,8 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:8081/komichi_taxi": "Komichi Lane Taxi",
-    "http://[::1]:8082/komichi_onsen": "Komichi Lane Bath House"
+    "https://literswitwyl0813-droid.github.io/komichi-agentic-ryokan/partners/taxi/komichi_taxi": "Komichi Lane Taxi",
+    "https://literswitwyl0813-droid.github.io/komichi-agentic-ryokan/partners/onsen/komichi_onsen": "Komichi Lane Bath House"
   },
   "commondefs": {
     "replacement_strings": {
@@ -58,8 +58,8 @@
         "website_cancel_hold",
         "website_record_partner_answer",
         "okami",
-        "http://localhost:8081/komichi_taxi",
-        "http://[::1]:8082/komichi_onsen"
+        "https://literswitwyl0813-droid.github.io/komichi-agentic-ryokan/partners/taxi/komichi_taxi",
+        "https://literswitwyl0813-droid.github.io/komichi-agentic-ryokan/partners/onsen/komichi_onsen"
       ]
     },
     {
