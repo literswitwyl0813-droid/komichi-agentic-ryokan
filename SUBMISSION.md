@@ -6,7 +6,7 @@ workspace.
 
 * **Deadline:** 2027-01-12 01:00 KST (2027-01-11 08:00 PST)
 * **Live site:** _to fill after deploying — the inn's URL_
-* **Source:** _to fill — the public repository URL_
+* **Source:** https://github.com/literswitwyl0813-droid/komichi-agentic-ryokan
 * **Owner's inbox (for judges):** `<live site>/frontdesk.html`
 * **Demo video:** _to fill — 2 minutes, author's own voice, no AI voice or generated narration_
 
