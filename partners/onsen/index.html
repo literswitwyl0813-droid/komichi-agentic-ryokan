@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Komichi Lane Bath House — two private baths by the hour</title>
+  <meta name="description" content="Two private cypress baths on Komichi lane, sold by the hour, with a slot board and a straight answer about what is free. A fictional business built for the Open Agentic Web Challenge.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the baths</a>
+
+  <header class="site-header">
+    <p class="crest" aria-hidden="true">湯</p>
+    <div class="site-title">
+      <h1>Komichi Lane Bath House</h1>
+      <p class="subtitle">Two private baths · one hour at a time · Takayama</p>
+    </div>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#baths">The baths</a>
+      <a href="#board">Today's slots</a>
+      <a href="#ask">Ask about an hour</a>
+      <a href="#assistant">Ask the keeper</a>
+      <a href="http://127.0.0.1:8080/">The inn</a>
+    </nav>
+  </header>
+
+  <p class="fiction-note" role="note">
+    A fictional bath house, built for the Open Agentic Web Challenge. No slot is booked,
+    taken or paid for here.
+  </p>
+
+  <main id="main">
+    <section class="hero">
+      <h2>The bath the inn's rule cannot take</h2>
+      <p>
+        Two doors from the inn, a cypress tub and a bamboo tub are sold by the hour. It is a
+        small business with one keeper and no booking system, which is exactly why its page
+        answers the one question that matters — is this hour free — and says plainly that
+        the booking itself happens at the door.
+      </p>
+      <p class="hero-note" id="shared-bath"></p>
+    </section>
+
+    <section id="baths" aria-labelledby="baths-heading">
+      <h2 id="baths-heading">The two baths</h2>
+      <div id="bath-list" class="bath-list"></div>
+    </section>
+
+    <section id="board" aria-labelledby="board-heading">
+      <h2 id="board-heading">Today's slots</h2>
+      <p class="lede" id="board-note"></p>
+      <table class="slot-table">
+        <thead>
+          <tr><th scope="col">Hour</th><th scope="col">Hinoki</th><th scope="col">Take</th></tr>
+        </thead>
+        <tbody id="slot-board"></tbody>
+      </table>
+    </section>
+
+    <section id="ask" aria-labelledby="ask-heading">
+      <h2 id="ask-heading">Ask about an hour</h2>
+      <p class="lede">This asks; it does not book. The keeper takes the slot at the door or on +81 75 000 0002.</p>
+      <form id="slot-form" class="card slot-form" novalidate>
+        <label class="field">
+          <span>Bath</span>
+          <select id="slot-bath" name="bath"></select>
+        </label>
+        <label class="field">
+          <span>Day</span>
+          <input id="slot-date" name="date" type="date">
+        </label>
+        <label class="field">
+          <span>Hour</span>
+          <select id="slot-time" name="time"></select>
+        </label>
+        <label class="field">
+          <span>Guests</span>
+          <input id="slot-guests" name="guests" type="number" min="1" max="4" value="2">
+        </label>
+        <button type="submit" class="button">Ask the keeper</button>
+      </form>
+      <p id="slot-answer" class="quote-line" role="status" hidden></p>
+    </section>
+
+    <section id="rules" aria-labelledby="rules-heading">
+      <h2 id="rules-heading">The keeper's rules</h2>
+      <dl id="rule-list" class="rule-list"></dl>
+      <h3>What this bath house cannot do</h3>
+      <ul id="cannot-list" class="plain-list"></ul>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the keeper</h2>
+      <p>
+        Two reads, no writes: whether a bath is free, and what it costs. Your own AI provider
+        key runs the assistant; the bath house does not pay for model calls.
+      </p>
+      <p class="assistant-note">
+        Your messages, and the page data the assistant reads, go to the LLM provider you
+        choose below.
+      </p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. The slot form above still works.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Komichi Lane Bath House · 2 Komichi Lane, Takayama · +81 75 000 0002</p>
+    <p>
+      A fictional business, built for the <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a>.
+      Its network URL is <code>/komichi_onsen</code>.
+    </p>
+  </footer>
+</body>
+</html>

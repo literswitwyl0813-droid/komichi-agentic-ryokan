@@ -1,0 +1,309 @@
+/* Komichi Lane Taxi — a small, warm, one-car stylesheet. */
+
+:root {
+  --ink: #241c12;
+  --ink-soft: #5a4b36;
+  --paper: #fbf3e2;
+  --card: #fffaf0;
+  --line: #e0cda8;
+  --ochre: #6b4a1f;
+  --vermilion: #a03a24;
+  --serif: "Iowan Old Style", Palatino, Georgia, "Hiragino Mincho ProN", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--paper), #f1e4c9);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+a {
+  color: var(--vermilion);
+  text-underline-offset: 3px;
+}
+
+code {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.88em;
+  background: rgba(107, 74, 31, 0.08);
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.4rem;
+  padding: 1.3rem clamp(1rem, 5vw, 4rem) 1rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 250, 240, 0.8);
+}
+
+.crest {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--ochre);
+  border: 1px solid var(--ochre);
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+}
+
+.site-title h1 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  font-weight: 500;
+}
+
+.subtitle {
+  margin: 0.1rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.site-nav {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-family: var(--sans);
+  font-size: 0.84rem;
+}
+
+.site-nav a {
+  color: var(--ochre);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.site-nav a:hover {
+  border-bottom-color: var(--vermilion);
+}
+
+.fiction-note {
+  margin: 0;
+  padding: 0.55rem clamp(1rem, 5vw, 4rem);
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  color: #6b5a35;
+  background: rgba(160, 58, 36, 0.07);
+  border-bottom: 1px solid rgba(160, 58, 36, 0.18);
+}
+
+main {
+  padding: 0 clamp(1rem, 5vw, 4rem) 4rem;
+}
+
+section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(1.8rem, 4vw, 3rem) 0 0;
+}
+
+h2 {
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+  font-weight: 500;
+  margin: 0 0 0.5rem;
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 1.4rem 0 0.4rem;
+}
+
+.lede {
+  margin: 0 0 1.2rem;
+  max-width: 60ch;
+  color: var(--ink-soft);
+}
+
+.hero p {
+  max-width: 62ch;
+  color: var(--ink-soft);
+}
+
+.hero-note {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--ochre);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+}
+
+.button {
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--ochre);
+  background: var(--ochre);
+  color: #fffaf0;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #573a15;
+}
+
+.fare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+
+.fare-table th,
+.fare-table td {
+  text-align: left;
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.fare-table th {
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.quote-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1rem;
+  align-items: flex-end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.field select,
+.field input {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffdf7;
+  color: var(--ink);
+}
+
+.quote-line {
+  margin: 0.9rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 9px;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+}
+
+.quote-line.free {
+  background: rgba(63, 107, 79, 0.1);
+  border-left: 3px solid #3f6b4f;
+}
+
+.quote-line.busy {
+  background: rgba(160, 58, 36, 0.09);
+  border-left: 3px solid var(--vermilion);
+}
+
+.rule-list {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  gap: 0.45rem 1.2rem;
+  margin: 0;
+}
+
+.rule-list dt {
+  font-weight: 600;
+  border-top: 1px solid var(--line);
+  padding-top: 0.45rem;
+}
+
+.rule-list dd {
+  margin: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 0.45rem;
+  color: var(--ink-soft);
+}
+
+.plain-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--ink-soft);
+}
+
+#assistant-status {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  color: var(--ochre);
+}
+
+.assistant-note {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: #6f5f45;
+}
+
+#agent-app {
+  --ns-radius: 12px;
+  --ns-surface: #fffaf0;
+  --ns-border: #e0cda8;
+  --ns-text: #241c12;
+  --ns-muted: #5a4b36;
+  --ns-accent: #6b4a1f;
+  --ns-primary: #6b4a1f;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.6rem clamp(1rem, 5vw, 4rem) 2.4rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.site-footer p {
+  margin: 0.2rem 0;
+}
+
+@media (max-width: 640px) {
+  .rule-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rule-list dd {
+    border-top: none;
+    padding-top: 0;
+    margin-bottom: 0.5rem;
+  }
+}

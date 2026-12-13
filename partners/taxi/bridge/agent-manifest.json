@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "komichi_taxi"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

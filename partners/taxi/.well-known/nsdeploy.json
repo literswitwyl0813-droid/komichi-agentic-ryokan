@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "komichi_taxi",
+      "front_man": "taxi_dispatcher",
+      "aliases": [
+        "komichi_taxi",
+        "taxi_dispatcher",
+        "taxi"
+      ],
+      "url": "komichi_taxi"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

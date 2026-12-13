@@ -1,0 +1,90 @@
+{
+  "brand": "Komichi Ryokan — front desk assistant",
+  "networks": [
+    {
+      "name": "komichi_ryokan",
+      "front_man": "front_desk",
+      "hocon": "./komichi_ryokan.network.json",
+      "description": "Ask about Komichi's six rooms, prices and house rules, see what is free, and hold a room for 24 hours — the owner confirms every stay.",
+      "tags": [
+        "agentified-website",
+        "hospitality",
+        "human-in-the-loop"
+      ],
+      "sample_queries": [
+        "Which rooms sleep four guests, and what would three nights cost in about two weeks?",
+        "Is there a room for two guests with breakfast in about ten days? What is the total?",
+        "There is a tattoo on my shoulder. Can I use the shared bath?",
+        "Hold the Kiku room for two guests for two nights starting three weeks from today, with breakfast, arriving at 18:30. I'm Ana Silva.",
+        "Can I pay in advance, and will you pick me up at the station at 21:40?",
+        "What would cancelling my hold KM-4K7Q mean?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://[::1]:8082"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the lane taxi and the bath house in allowed_peers, after the guest agrees on a consent card, plus this page's own actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "komichi_ryokan",
+    "front_man": "front_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#243044"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "komichi_ryokan",
+        "front_man": "front_desk",
+        "aliases": [
+          "komichi_ryokan",
+          "front_desk",
+          "komichi"
+        ],
+        "url": "komichi_ryokan"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_inn_state",
+      "check_availability",
+      "get_house_rules",
+      "get_hold",
+      "place_hold",
+      "cancel_hold",
+      "record_partner_answer",
+      "note_special_request"
+    ]
+  }
+}

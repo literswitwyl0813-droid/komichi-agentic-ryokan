@@ -1,0 +1,79 @@
+{
+  "brand": "Komichi Lane Taxi",
+  "networks": [
+    {
+      "name": "komichi_taxi",
+      "front_man": "taxi_dispatcher",
+      "hocon": "./komichi_taxi.network.json",
+      "description": "Ask the one car on Komichi lane whether it is free at a time, what a ride costs, and what it cannot carry.",
+      "tags": [
+        "agentified-website",
+        "transport",
+        "partner"
+      ],
+      "sample_queries": [
+        "Is the car free at 21:40 tomorrow for a ride from the station to Komichi lane? What does it cost?",
+        "How much is the airport run on Friday evening?",
+        "Can you take five of us with skis to Hida-Furukawa?",
+        "May I book the car for this Saturday at 10:00?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "One car, no partners, no page-local actions that change anything."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "komichi_taxi",
+    "front_man": "taxi_dispatcher",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#6b4a1f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "komichi_taxi",
+        "front_man": "taxi_dispatcher",
+        "aliases": [
+          "komichi_taxi",
+          "taxi_dispatcher",
+          "taxi"
+        ],
+        "url": "komichi_taxi"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_taxi_state",
+      "check_pickup"
+    ]
+  }
+}

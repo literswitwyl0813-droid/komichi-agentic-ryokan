@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Komichi Ryokan — the owner's front desk</title>
+  <meta name="description" content="The owner's side of Komichi Ryokan: holds that agents placed, with one button to confirm and one to decline. No agent can confirm a stay.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="frontdesk.js"></script>
+</head>
+<body class="desk">
+  <header class="site-header">
+    <p class="crest" aria-hidden="true">こみち</p>
+    <div class="site-title">
+      <h1>The front desk</h1>
+      <p class="subtitle">Holds from guests and their agents · Komichi Ryokan</p>
+    </div>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="index.html">The guest page</a>
+      <a href="index.html#rules">House rules</a>
+    </nav>
+  </header>
+
+  <p class="fiction-note" role="note">
+    A fictional inn, built for the Open Agentic Web Challenge. These holds are demo data in
+    this browser; nothing is sent, charged or booked.
+  </p>
+
+  <main>
+    <section class="desk-intro">
+      <h2>The one thing no agent can do</h2>
+      <p>
+        A guest's assistant can read this inn, price a stay and place a 24-hour hold. It
+        cannot confirm one. Confirmation is a button on this page, pressed by the person
+        who will make the bed — because that is the only place in the whole flow where
+        saying no costs nothing and means something.
+      </p>
+      <ul class="desk-facts">
+        <li>Holds expire on their own after 24 hours; the room goes back on sale.</li>
+        <li>A late arrival after 21:00 is marked: confirming means you will wait up.</li>
+        <li>Notes from the guest, and answers from the lane's other sites, sit with the hold.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="pending-heading">
+      <div class="desk-heading-row">
+        <h2 id="pending-heading">Waiting for you</h2>
+        <p id="desk-counts" class="desk-counts" aria-live="polite">Reading the book…</p>
+      </div>
+      <p id="desk-empty" class="muted" hidden>Nothing is waiting. A hold placed on the guest page appears here within a few seconds.</p>
+      <div id="hold-cards" class="hold-cards"></div>
+    </section>
+
+    <section aria-labelledby="decided-heading">
+      <h2 id="decided-heading">Already answered</h2>
+      <p id="decided-empty" class="muted" hidden>Nothing has been answered yet.</p>
+      <ul id="decided-list" class="decided-list"></ul>
+    </section>
+
+    <section aria-labelledby="desk-how">
+      <h2 id="desk-how">What this page proves</h2>
+      <p>
+        Agent-to-agent commerce only works if the human on the selling side can say no in
+        one place. The confirmation step is deliberately <em>not</em> an agent tool: it is
+        absent from <code>agent-manifest.json</code> and absent from every agent's
+        <code>tools</code> list, so no model, however confused, can confirm a stay.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Komichi Ryokan · 3 Komichi Lane, Takayama · +81 75 000 0000</p>
+    <p>A fictional business, built for the <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a>.</p>
+  </footer>
+</body>
+</html>

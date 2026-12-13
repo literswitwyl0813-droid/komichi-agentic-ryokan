@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Komichi Lane Taxi — one car, three rides</title>
+  <meta name="description" content="The one car on Komichi lane: fares, hours, and a straight answer about whether it is free. A fictional business built for the Open Agentic Web Challenge.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the fares</a>
+
+  <header class="site-header">
+    <p class="crest" aria-hidden="true">車</p>
+    <div class="site-title">
+      <h1>Komichi Lane Taxi</h1>
+      <p class="subtitle">One car · one driver · the lane and the station</p>
+    </div>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#fares">Fares</a>
+      <a href="#quote">Ask about a pickup</a>
+      <a href="#rules">The rules</a>
+      <a href="#assistant">Ask the car</a>
+      <a href="http://127.0.0.1:8080/">The inn</a>
+    </nav>
+  </header>
+
+  <p class="fiction-note" role="note">
+    A fictional taxi, built for the Open Agentic Web Challenge. No ride is booked, taken or
+    paid for here.
+  </p>
+
+  <main id="main">
+    <section class="hero">
+      <h2>The car that says when it is out</h2>
+      <p>
+        Komi is a single car. On a good evening it does the station run and then sleeps in
+        the lane. A site that promised a car every hour would be lying, so this one publishes
+        the two runs the car is already on, and answers honestly when an agent asks about a
+        time it cannot take.
+      </p>
+      <p class="hero-note" id="car-note"></p>
+    </section>
+
+    <section id="fares" aria-labelledby="fares-heading">
+      <h2 id="fares-heading">Fares</h2>
+      <p class="lede">A ride that starts at 21:00 or later costs ¥400 more, because the driver has to come back out.</p>
+      <table class="fare-table">
+        <thead>
+          <tr><th scope="col">Ride</th><th scope="col">Day</th><th scope="col">From 21:00</th><th scope="col">Time</th></tr>
+        </thead>
+        <tbody id="route-list"></tbody>
+      </table>
+    </section>
+
+    <section id="quote" aria-labelledby="quote-heading">
+      <h2 id="quote-heading">Ask about a pickup</h2>
+      <p class="lede">
+        This asks the car a question; it does not book it. The driver takes the booking on
+        the phone, +81 75 000 0001.
+      </p>
+      <form id="quote-form" class="card quote-form" novalidate>
+        <label class="field">
+          <span>Ride</span>
+          <select id="quote-route" name="route"></select>
+        </label>
+        <label class="field">
+          <span>Date</span>
+          <input id="quote-date" name="date" type="date">
+        </label>
+        <label class="field">
+          <span>Pickup time</span>
+          <input id="quote-time" name="time" type="time" value="18:00">
+        </label>
+        <button type="submit" class="button">Ask the car</button>
+      </form>
+      <p id="quote-answer" class="quote-line" role="status" hidden></p>
+    </section>
+
+    <section id="rules" aria-labelledby="rules-heading">
+      <h2 id="rules-heading">The rules of one car</h2>
+      <dl id="rule-list" class="rule-list"></dl>
+      <h3>What this car cannot do</h3>
+      <ul id="cannot-list" class="plain-list"></ul>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the car</h2>
+      <p>
+        Two reads, no writes: whether the car is free, and what a ride costs. Your own AI
+        provider key runs the assistant; the taxi does not pay for model calls.
+      </p>
+      <p class="assistant-note">
+        Your messages, and the page data the assistant reads, go to the LLM provider you
+        choose below.
+      </p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. The fare form above still works.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Komichi Lane Taxi · Komichi Lane, Takayama · +81 75 000 0001</p>
+    <p>
+      A fictional business, built for the <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a>.
+      Its network URL is <code>/komichi_taxi</code>, and the inn two doors down asks it questions about pickups.
+    </p>
+  </footer>
+</body>
+</html>

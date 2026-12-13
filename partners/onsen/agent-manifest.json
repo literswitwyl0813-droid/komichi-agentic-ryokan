@@ -1,0 +1,79 @@
+{
+  "brand": "Komichi Lane Bath House",
+  "networks": [
+    {
+      "name": "komichi_onsen",
+      "front_man": "bath_keeper",
+      "hocon": "./komichi_onsen.network.json",
+      "description": "Ask whether either private cypress bath on Komichi lane is free at an hour, what it costs, and what the keeper's rules are.",
+      "tags": [
+        "agentified-website",
+        "bath",
+        "partner"
+      ],
+      "sample_queries": [
+        "Is the Hinoki bath free tomorrow at 20:00 for two of us, and what does it cost?",
+        "Do you have a bath for a guest with a tattoo?",
+        "Can four of us take the Take bath at 21:00 tonight?",
+        "Can I book and pay for the 19:00 slot online?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Two baths, no partners, no page-local actions that change anything."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "komichi_onsen",
+    "front_man": "bath_keeper",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2f4a3c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "komichi_onsen",
+        "front_man": "bath_keeper",
+        "aliases": [
+          "komichi_onsen",
+          "bath_keeper",
+          "onsen"
+        ],
+        "url": "komichi_onsen"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_bath_state",
+      "check_bath_slot"
+    ]
+  }
+}

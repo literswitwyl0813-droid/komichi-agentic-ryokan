@@ -1,0 +1,24 @@
+# Python bytecode and local server caches
+__pycache__/
+*.py[cod]
+
+# Dependencies and local Amplify state
+node_modules/
+.amplify/
+amplify_outputs.json
+
+# Local secrets — never committed
+.env
+.env.*
+*.key
+*.pem
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+
+# Local sandbox artefacts
+.sandbox/

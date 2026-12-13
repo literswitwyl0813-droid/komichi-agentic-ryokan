@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "komichi_onsen"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

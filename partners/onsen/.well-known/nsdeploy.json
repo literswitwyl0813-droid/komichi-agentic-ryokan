@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "komichi_onsen",
+      "front_man": "bath_keeper",
+      "aliases": [
+        "komichi_onsen",
+        "bath_keeper",
+        "onsen"
+      ],
+      "url": "komichi_onsen"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

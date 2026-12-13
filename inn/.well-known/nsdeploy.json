@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "komichi_ryokan",
+      "front_man": "front_desk",
+      "aliases": [
+        "komichi_ryokan",
+        "front_desk",
+        "komichi"
+      ],
+      "url": "komichi_ryokan"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

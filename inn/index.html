@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Komichi Ryokan — six rooms at the end of the lane</title>
+  <meta name="description" content="Komichi Ryokan is a fictional six-room inn whose website lets any visitor's AI agent check real availability and place a 24-hour hold, with the owner approving every stay. Built for the Open Agentic Web Challenge.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <!-- The page script exports the page object that the actions and the assistant use. -->
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the rooms</a>
+
+  <header class="site-header">
+    <p class="crest" aria-hidden="true">こみち</p>
+    <div class="site-title">
+      <h1>Komichi Ryokan</h1>
+      <p class="subtitle">Six rooms at the end of the lane · Takayama</p>
+    </div>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#rooms">Rooms</a>
+      <a href="#hold">Hold a room</a>
+      <a href="#rules">House rules</a>
+      <a href="#lanes">Next door</a>
+      <a href="#assistant">Ask Komichi</a>
+      <a href="frontdesk.html">Owner's desk</a>
+    </nav>
+  </header>
+
+  <p class="fiction-note" role="note">
+    A fictional inn, built for the Open Agentic Web Challenge. It takes no money and makes
+    no real booking; every hold here is a demo that lasts 24 hours.
+  </p>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <h2>The inn that answers an agent</h2>
+        <p>
+          Komichi has six rooms, one owner and no place on any booking platform. A platform
+          cannot say “no tattoos in the shared bath” or “the 20th is full unless you arrive
+          after nine”. So the owner put those rules in the website itself, where any guest's
+          assistant can read them, ask about real dates, and place a hold that lasts a day.
+        </p>
+        <p>
+          Nothing is paid here and nothing is confirmed by a machine. The owner confirms
+          every stay at the <a href="frontdesk.html">front desk</a>, and a hold is only a
+          question until she does.
+        </p>
+        <p class="hero-actions">
+          <a class="button" href="#hold">Hold a room by hand</a>
+          <a class="button ghost" href="#assistant">Ask the inn's assistant</a>
+        </p>
+      </div>
+      <div class="hero-figure" aria-hidden="true">
+        <svg viewBox="0 0 240 200" role="img" aria-label="The inn's gate, drawn in one stroke">
+          <path d="M20 40 H220 M40 40 V70 M200 40 V70 M30 70 H210 M60 70 V190 M180 70 V190 M60 100 H180 M60 140 H180 M120 100 V190" />
+          <circle cx="120" cy="24" r="8" />
+        </svg>
+      </div>
+    </section>
+
+    <section id="rooms" aria-labelledby="rooms-heading">
+      <h2 id="rooms-heading">The six rooms</h2>
+      <p class="lede">
+        Room rates are for the room. Breakfast and dinner are per guest and per night.
+        Prices are paid at the inn, in cash or by card.
+      </p>
+      <div id="room-list" class="room-list"></div>
+      <h3 class="strip-heading">The next two weeks</h3>
+      <p class="strip-note" id="calendar-note">Free rooms by night, from the inn's own book.</p>
+      <ol id="calendar-strip" class="calendar-strip" aria-describedby="calendar-note"></ol>
+    </section>
+
+    <section id="hold" aria-labelledby="hold-heading">
+      <h2 id="hold-heading">Hold a room</h2>
+      <p class="lede">
+        A hold keeps one room for 24 hours. It costs nothing and it is not a confirmation:
+        the owner reads it at the desk and answers. If she is busy until tomorrow, the hold
+        is still there.
+      </p>
+      <div class="hold-layout">
+        <form id="hold-form" class="card hold-form" novalidate>
+          <div class="field-grid">
+            <label class="field">
+              <span>Room</span>
+              <select id="hold-form-room" name="room"></select>
+            </label>
+            <label class="field">
+              <span>First night</span>
+              <input id="hold-form-date" name="date" type="date">
+            </label>
+            <label class="field">
+              <span>Nights</span>
+              <input id="hold-form-nights" name="nights" type="number" min="1" max="7" value="1">
+            </label>
+            <label class="field">
+              <span>Guests</span>
+              <input id="hold-form-guests" name="guests" type="number" min="1" max="5" value="2">
+            </label>
+            <label class="field">
+              <span>Arrival</span>
+              <input id="hold-form-arrival" name="arrival" type="time" value="17:00">
+            </label>
+            <label class="field check">
+              <input id="hold-form-breakfast" name="breakfast" type="checkbox">
+              <span>Breakfast</span>
+            </label>
+            <label class="field check">
+              <input id="hold-form-dinner" name="dinner" type="checkbox">
+              <span>Dinner</span>
+            </label>
+            <label class="field wide">
+              <span>Name the room is for</span>
+              <input id="hold-form-name" name="name" type="text" maxlength="80" autocomplete="name">
+            </label>
+            <label class="field wide">
+              <span>Anything the owner should know (allergies, a tattoo, a late train)</span>
+              <textarea id="hold-form-notes" name="notes" rows="2" maxlength="280"></textarea>
+            </label>
+          </div>
+          <p id="hold-price" class="price-line" aria-live="polite">Choose a room and a date to see the price.</p>
+          <p id="hold-error" class="refusal" role="alert" hidden></p>
+          <button type="submit" class="button">Ask for the hold</button>
+          <p class="form-note">
+            The site sends nothing to another company except the assistant's model calls you
+            set up yourself. Your hold stays in this browser.
+          </p>
+        </form>
+
+        <div class="card hold-panel" id="hold-panel" aria-live="polite">
+          <h3>Your holds in this browser</h3>
+          <p id="hold-empty" class="muted">No hold yet. Ask for one, by hand or through the assistant.</p>
+          <div id="hold-list"></div>
+          <h4 class="receipt-heading">Receipt</h4>
+          <p class="muted" id="receipt-empty">A receipt appears here with the dates, the price and the terms, in words a person can read.</p>
+          <pre id="hold-receipt" class="receipt" hidden></pre>
+          <p id="hold-receipt-copy" class="muted" hidden>
+            Hand this to your own assistant, or read it to the inn on the phone: +81 75 000 0000.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules" aria-labelledby="rules-heading">
+      <h2 id="rules-heading">House rules</h2>
+      <p class="lede">
+        A booking platform has a box for “house rules” and it is a paragraph of text nobody
+        reads. Here each rule is a fact the assistant has to look up before it answers.
+      </p>
+      <dl id="rules-list" class="rules-list"></dl>
+    </section>
+
+    <section id="lanes" aria-labelledby="lanes-heading">
+      <h2 id="lanes-heading">Next door on the lane</h2>
+      <p class="lede">
+        Two other businesses on this lane publish their own agents. The inn's assistant can
+        ask them for you, and the answer comes back into your receipt.
+      </p>
+      <div class="lanes">
+        <article class="card lane">
+          <h3>The lane taxi</h3>
+          <p>One car, one driver, and a station run that ends at 22:10.</p>
+          <p><a id="partner-taxi-link" href="http://localhost:8081/">Visit the lane taxi site</a></p>
+        </article>
+        <article class="card lane">
+          <h3>The bath house</h3>
+          <p>Private cypress baths by the hour, for guests who would rather not share.</p>
+          <p><a id="partner-bath-link" href="http://[::1]:8082/">Visit the bath house site</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Komichi</h2>
+      <p>
+        The assistant reads this page's rooms, prices and rules through the site's own
+        actions, and asks the two sites next door when you need a car or a private bath.
+        It needs your own AI provider key: the inn does not pay for model calls.
+      </p>
+      <p class="assistant-note">
+        Your messages, and the page data the assistant reads, go to the LLM provider you
+        choose in the settings below. Anything that cannot be undone is confirmed by you
+        first, in a dialog that spells it out.
+      </p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still hold a room by hand above.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-heading">
+      <h2 id="how-heading">How this site is put together</h2>
+      <ul class="plain-list">
+        <li>A public <code>agent-manifest.json</code> and <code>komichi_ryokan.network.json</code> describe two agents: <code>front_desk</code> for guests, <code>okami</code> for the house's rules.</li>
+        <li>The browser runtime runs that network in your tab, on the model and key you choose. Nothing runs on the inn's server, because there is no inn server.</li>
+        <li>Six site actions read the inn (<code>get_inn_state</code>, <code>check_availability</code>, <code>get_house_rules</code>, <code>get_hold</code>) and four change it (<code>place_hold</code>, <code>cancel_hold</code>, <code>record_partner_answer</code>, <code>note_special_request</code>).</li>
+        <li>The owner's confirmation is not an agent tool. It is a button on the <a href="frontdesk.html">front desk page</a>, held by a person.</li>
+        <li>Other agent sites can run this network, and the inn's agent can call theirs. The lane taxi and the bath house are real, separate agentic sites.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Komichi Ryokan · 3 Komichi Lane, Takayama · +81 75 000 0000</p>
+    <p>
+      A fictional business, built for the <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a>.
+      No real reservation, payment or guest exists here.
+    </p>
+    <p><a href="frontdesk.html">The owner's front desk</a> · <a href="README.md">README</a></p>
+  </footer>
+</body>
+</html>
